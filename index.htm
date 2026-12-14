@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIgile Innovations | AI & Innovation Strategy for Deep-Tech Leaders</title>
+<meta name="description" content="AIgile Innovations is a strategic advisory and innovation leadership practice at the intersection of deep-tech, digital health, AI and enterprise innovation.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #1e1b2e;
+    --muted: #5f5b73;
+    --bg: #ffffff;
+    --soft: #f5f2fb;
+    --accent: #6d28d9;
+    --accent-dark: #5b21b6;
+    --accent-tint: #f1ebfc;
+    --line: #e6e0f2;
+    --dark: #1a1033;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); line-height: 1.6; background: var(--bg); }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: 2.9rem; line-height: 1.15; margin-bottom: 20px; }
+  h2 { font-size: 2.1rem; margin-bottom: 12px; }
+  h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  p.lead { font-size: 1.2rem; color: var(--muted); max-width: 700px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 14px 28px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-top: 28px; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; margin-bottom: 12px; display: block; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 10; }
+  nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  nav .logo { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a { text-decoration: none; color: var(--ink); font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+  .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); padding: 8px 12px; font: inherit; font-size: .9rem; cursor: pointer; }
+  .menu-toggle:focus-visible, nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* HERO */
+  .hero { padding: 110px 0 90px; background: linear-gradient(135deg, #f5f2fb 0%, #ece3fa 100%); }
+
+  /* PRACTICE */
+  .practice-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; margin-top: 40px; align-items: start; }
+  .practice-text p { color: var(--muted); margin-bottom: 16px; font-size: 1.05rem; }
+  .practice-text p strong { color: var(--ink); }
+  .scope { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
+  .scope h3 { font-family: "Inter", sans-serif; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 14px; }
+  .scope ul { list-style: none; }
+  .scope li { padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+  .scope li:last-child { border-bottom: none; }
+  .impact { margin-top: 40px; border-left: 4px solid var(--accent); background: var(--accent-tint); padding: 26px 28px; border-radius: 0 10px 10px 0; }
+  .impact h3 { margin-bottom: 8px; }
+  .impact p { color: var(--muted); }
+
+  /* CARDS (audiences) */
+  .alt { background: var(--soft); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 28px; background: #fff; }
+  .card h4 { font-family: "Inter", sans-serif; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 14px; }
+  .card p { color: var(--muted); font-size: .97rem; margin-bottom: 12px; }
+  .card p strong { color: var(--ink); }
+
+  /* OFFERS */
+  .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+  .offer { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px; transition: border-color .2s, box-shadow .2s; }
+  .offer:hover { border-color: var(--accent); box-shadow: 0 6px 20px rgba(109, 40, 217, .08); }
+  .offer .num { color: var(--accent); font-weight: 700; font-size: .9rem; margin-bottom: 8px; display: block; }
+  .offer p { color: var(--muted); font-size: .97rem; }
+
+  /* STEPS */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+  .step .n { font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); }
+  .step p { color: var(--muted); }
+
+  .note { margin-top: 24px; font-size: .9rem; color: var(--muted); font-style: italic; }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; }
+  .photo { background: #fff; border: 1px dashed #c9b8ea; border-radius: 10px; height: 320px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: .9rem; text-align: center; padding: 20px; }
+  .about p { color: var(--muted); margin-bottom: 14px; }
+  .about p strong { color: var(--ink); }
+  .open-to { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; }
+  .open-to h3 { font-family: "Inter", sans-serif; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: 12px; }
+  .open-to ul { list-style: none; }
+  .open-to li { padding: 8px 0 8px 22px; position: relative; color: var(--ink); font-size: .97rem; }
+  .open-to li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .about-image img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding-bottom: 50px;
+
+}
+
+  /* CONTACT */
+  .contact { background: var(--dark); color: #fff; text-align: center; }
+  .contact p.lead { color: #cfc6e6; margin: 0 auto; }
+  .contact a.mail { color: #fff; }
+  .contact .btn { background: #8b5cf6; }
+  .contact .btn:hover { background: #7c3aed; }
+
+  footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+  /* MOBILE */
+  @media (max-width: 860px) {
+    h1 { font-size: 2.1rem; }
+    .cards, .offers, .steps, .about, .practice-grid { grid-template-columns: 1fr; }
+    nav .container { height: auto; min-height: 64px; flex-wrap: wrap; }
+    .menu-toggle { display: inline-flex; }
+    nav ul { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding: 8px 0 16px; }
+    nav.menu-open ul { display: flex; }
+    nav li a { display: block; padding: 10px 0; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <div class="container">
+    <div class="logo">AIgile Innovations</div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">Menu</button>
+    <ul id="primary-menu">
+      <li><a href="#practice">The practice</a></li>
+      <li><a href="#who">Who we work with</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <h1>We turn complex technology into scalable, commercial reality.</h1>
+    <p class="lead">Strategic advisory and innovation leadership for deep-tech founders, venture accelerators, corporate innovation hubs and academic leaders.</p>
+    <a href="#contact" class="btn">Let's talk about what you're building</a>
+  </div>
+</header>
+
+<!-- THE PRACTICE -->
+<section id="practice">
+  <div class="container">
+    <span class="label">The practice</span>
+    <h2>AIgile Innovations</h2>
+    <p class="lead">A strategic advisory and innovation leadership practice at the intersection of deep-tech, digital health, artificial intelligence and enterprise innovation.</p>
+
+    <div class="practice-grid">
+      <div class="practice-text">
+        <p>We partner with <strong>corporate innovation hubs, venture accelerators, high-growth deep-tech founders and emerging ecosystems</strong> to translate complex technology into scalable, commercial reality.</p>
+        <p>We believe advanced technology should benefit everyone, which is why part of our work is dedicated to initiatives driving social good.</p>
+      </div>
+      <div class="scope">
+        <h3>Our work spans</h3>
+        <ul>
+          <li>Executive advisory on AI adoption & innovation strategy</li>
+          <li>Innovation program leadership & governance</li>
+          <li>Deep-tech & AI startup coaching</li>
+          <li>Applied AI workflow & agent architecture</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="impact">
+      <h3>The Impact Initiative</h3>
+      <p>Pro bono coaching and AI roadmapping for selected non-profits, scientific grassroots projects and underrepresented founders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="alt" id="who">
+  <div class="container">
+    <span class="label">Who we work with</span>
+    <h2>Three audiences, one approach.</h2>
+    <p class="lead">Startups and corporates on each side, programs and ecosystems in the middle connecting them.</p>
+
+    <div class="cards">
+      <div class="card">
+        <h4>Deep-tech & AI startups</h4>
+        <p><strong>Your challenge:</strong> breakthrough technology, but no clear path to market: positioning, go-to-market, funding story, first customers.</p>
+        <p><strong>What we build:</strong> your go-to-market strategy, investor narrative and first commercial pilots, with startup coaching alongside.</p>
+      </div>
+      <div class="card">
+        <h4>Accelerators, incubators & ecosystems</h4>
+        <p><strong>Your challenge:</strong> supporting many founders with limited resources, and making your program's impact structured, scalable and provable.</p>
+        <p><strong>What we build:</strong> program architecture, governance, founder support frameworks and partnership models that make progress measurable.</p>
+      </div>
+      <div class="card">
+        <h4>Corporate innovation hubs & academic leaders</h4>
+        <p><strong>Your challenge:</strong> adopting AI, working with startups and commercializing research inside complex institutions.</p>
+        <p><strong>What we build:</strong> your AI adoption strategy, open innovation programs and partnership model, with confidential executive advisory.</p>
+      </div>
+    </div>
+    <p class="note">Client identities are kept confidential. Engagements are described anonymously.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <span class="label">Services</span>
+    <h2>What we do.</h2>
+    <p class="lead">We design, build and lead, and we stay hands-on until it works.</p>
+
+    <div class="offers">
+      <div class="offer">
+        <span class="num">01</span>
+        <h3>Executive advisory on AI adoption & innovation strategy</h3>
+        <p>Clear, confidential guidance for leaders deciding where AI and deep-tech create real value, and how to get there.</p>
+      </div>
+      <div class="offer">
+        <span class="num">02</span>
+        <h3>Innovation program leadership & governance</h3>
+        <p>We design and run open innovation programs, from structure and partner selection to governance and measurable outcomes.</p>
+      </div>
+      <div class="offer">
+        <span class="num">03</span>
+        <h3>Deep-tech & AI startup coaching</h3>
+        <p>One-to-one and cohort coaching for founders turning complex technology into a company: strategy, pitch, pilots and funding.</p>
+      </div>
+      <div class="offer">
+        <span class="num">04</span>
+        <h3>Applied AI workflow & agent architecture</h3>
+        <p>We design and implement practical AI workflows and agents that fit how your team actually works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section class="alt">
+  <div class="container">
+    <span class="label">How we work</span>
+    <h2>Diagnose. Design. Deliver.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Diagnose</h3>
+        <p>We map your situation, constraints and ambitions, and identify where the real leverage is.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Design</h3>
+        <p>We build the strategy, the program or the architecture, with clear priorities and a realistic plan.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Deliver</h3>
+        <p>We execute alongside you: launch, test, adjust. Hands-on involvement, with advisory support throughout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="alt" id="about">
+  <div class="container about">
+    <div>
+      <span class="label">About</span>
+      <h2>Hi, I'm Rachade Hmamouchi.</h2>
+      <p>I work at the intersection of <strong>deep-tech innovation, program leadership and executive strategy</strong>, but I got here in a fairly unconventional way. I started in bioinformatics, spent years elbow-deep in startup execution, and eventually found myself translating between technical founders and the executives and investors who needed to understand what they were building.</p>
+      <p>That translation instinct is still the core of what I do.</p>
+      <p>I've built AI agent workflows, run corporate-startup programs, and coached deep-tech and health-tech founders through high-stakes milestones. Having lived and worked across North America, Europe and North Africa, I bring a trilingual, multicultural lens to cross-border innovation mandates.</p>
+      <p>Outside of consulting mandates, I'm an active advocate for women in tech. I speak regularly on science communication, AI ethics and entrepreneurship, moderate panels, and mentor early-career women and founders navigating spaces that weren't always built with them in mind.</p>
+
+   </div>
+
+    <div >
+        <div class="about-image">
+          <img src="rach1.jpg" alt="Rachade Hmamouchi">
+        </div>
+
+        <div class="open-to">
+        <h3>Currently open to</h3>
+        <ul >
+          <li>Strategic consulting & executive advisory for AI & deep-tech ventures</li>
+          <li>Fractional program leadership & corporate-startup acceleration</li>
+          <li>Keynotes, panel moderation & science vulgarisation talks</li>
+          <li>Pro bono advisory (dedicated hours reserved for high-impact non-profits, grassroots science and underrepresented founders)</li>
+        </ul>
+        </div>
+
+      </div>
+
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2>Let's talk about what you're building.</h2>
+    <p class="lead">Book a free 30-minute discovery call, or write directly. No pressure, just a conversation about where you are and where you want to go.</p>
+    <a href="https://calendar.app.google/hsWcVJTfWM3nexAE8" class="btn">Book a call</a>
+    <p style="margin-top:20px;color:#cfc6e6; href="[https://www.linkedin.com/company/aigile-innovations/]">LinkedIn</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">&copy; 2026 AIgile Innovations. All rights reserved.</div>
+</footer>
+
+<script>
+  const nav = document.querySelector("nav");
+  const menuToggle = document.querySelector(".menu-toggle");
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("menu-open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  nav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
+
+</body>
+</html>
